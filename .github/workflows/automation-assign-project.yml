@@ -23,14 +23,14 @@ jobs:
     if: github.event_name == 'issues' || github.event_name == 'pull_request_target'
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920  # v2.20.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: |
             api.github.com:443
 
       - name: Add to project board
-        uses: actions/add-to-project@5afcf98fcd03f1c2f92c3c83f58ae24323cc57fd  # v2.0.0
+        uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05  # v2.0.1
         with:
           project-url: https://github.com/users/BenJule/projects/1
           github-token: ${{ secrets.PROJECT_TOKEN }}
